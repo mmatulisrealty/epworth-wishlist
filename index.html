@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Christmas With Epworth Wish List</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one phone-first column; how-to, search + department chips, then compact rows grouped by department */
+:root{
+  --bg:#f5f7f6; --surface:#ffffff; --fg:#14231d; --muted:#55665f; --line:#dbe3df;
+  --pine:#1f5a43; --berry:#b3263e; --berry-soft:#fbe7ea; --pine-soft:#e3efe9;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1714; --surface:#17221d; --fg:#e8efeb; --muted:#9db0a7; --line:#2a3a33;
+  --pine:#6fc19c; --berry:#ff7d92; --berry-soft:#3a1a21; --pine-soft:#1c3329; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1714; --surface:#17221d; --fg:#e8efeb; --muted:#9db0a7; --line:#2a3a33;
+  --pine:#6fc19c; --berry:#ff7d92; --berry-soft:#3a1a21; --pine-soft:#1c3329; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);margin:0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.05;margin:6px 0 10px;text-wrap:balance}
+.lede{margin:0;color:var(--muted)}
+.lede strong{color:var(--fg);font-variant-numeric:tabular-nums}
+.stamp{font-size:13px;color:var(--muted);margin-top:8px}
+ol.steps{margin:0;padding:16px 16px 16px 36px;background:var(--pine-soft);border-radius:12px;display:grid;gap:6px}
+ol.steps li::marker{font-weight:700;color:var(--pine)}
+.tools{display:grid;gap:10px}
+#q{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+#q:focus-visible{outline:3px solid var(--pine);outline-offset:1px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--bg)}
+.chip:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.group{display:grid;gap:8px}
+.group h2{font-family:var(--display);font-weight:600;font-size:20px;margin:8px 0 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.group h2 small{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.tag{font-size:13px;color:var(--muted);margin:0}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.row h3{font-size:16px;font-weight:600;line-height:1.3;margin:0;min-width:0;overflow-wrap:anywhere}
+.need{flex:none;background:var(--berry-soft);color:var(--berry);font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:600;font-size:15px;border-radius:9px;padding:9px 12px}
+.btn.claim{background:var(--pine);color:var(--bg)}
+.btn.buy{border:1.5px solid var(--pine);color:var(--pine)}
+.btn:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+.info{font-size:14px;color:var(--muted);display:grid;gap:8px;border-top:1px solid var(--line);padding-top:18px}
+.info p{margin:0}
+.info strong{color:var(--fg)}
+a{color:var(--pine)}
+</style>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Christmas With Epworth 2026</p>
+    <h1>Gifts still needed</h1>
+    <p class="lede"><strong id="sumGifts">0</strong> gifts across <strong id="sumItems">0</strong> wishes still need a buyer. Everything already claimed has been left off.</p>
+    <p class="stamp">Last checked: Friday, November 27, 2026</p>
+  </header>
+
+  <ol class="steps">
+    <li><strong>Claim it first</strong> on SignUpGenius so no one else buys the same gift.</li>
+    <li><strong>Buy it</strong> from the store link.</li>
+    <li><strong>Drop it off</strong> unwrapped, labeled with the child's number or department name shown here. Take it to Epworth, or leave it at our office and we'll deliver it.</li>
+  </ol>
+
+  <div class="tools">
+    <label for="q" class="tag">Search the list</label>
+    <input id="q" type="search" placeholder="Car seats, LEGO, diapers…" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Filter by department"></div>
+  </div>
+
+  <section id="list"></section>
+
+  <section class="info">
+    <p><strong>Drop off at Epworth:</strong> December 10–14, 8:30 a.m.–5 p.m., Millwood campus. Use 901 Sims Avenue, Columbia for your GPS and follow the Drop Off signs.</p>
+    <p><strong>Or drop off at our office:</strong> Keller Williams Palmetto, 1523 Huger St, Suite B, Columbia, 8 a.m.–5 p.m. We'll deliver it to Epworth for you.</p>
+    <p><strong>Don't wrap:</strong> gifts must be unwrapped and unbagged. Wrapping paper, gift bags, tissue and boxes are welcome donations.</p>
+    <p><strong>Gift cards and cash:</strong> seal them in an envelope labeled with the amount.</p>
+    <p><strong>Questions:</strong> Cheryl Singletary, 803-256-7394</p>
+    <p><a href="https://www.signupgenius.com/go/10C084DAEAA28A1F49-64919539-christmas#/" target="_blank" rel="noopener">See the full sign-up on SignUpGenius</a></p>
+  </section>
+</main>
+
+<script>
+const SIGNUP = "https://www.signupgenius.com/go/10C084DAEAA28A1F49-64919539-christmas#/";
+// [department or child number, item, slots filled, slots total, store link]
+const DATA = [["10-01","Men's 26\" Bicycle",2,5,"https://www.walmart.com/ip/Huffy-26-Rock-Creek-Mountain-Bike-Fits-Riders-60-Blue-Adult-Men-s/1121295"],["10-01","26\" Bicycle",1,3,"https://www.walmart.com/ip/Concord-Bikes-26-in-Hybrid-Bike-21-Speed-Red-Fits-Riders-5-ft-2-in-5-ft-10-in/17777514876"],["02-04","Lil Peep Tapestry",0,1,"https://a.co/d/0dRXqtH3"],["05-04","Draco Slides, Black, Men's Size 9",0,1,"https://a.co/d/09OgmB1W"],["06-08","Gaming Chair, Black",0,1,"https://www.amazon.com/s?k=gaming+chair"],["01-01","Air Pods",0,1,"https://a.co/d/0723qZPJ"],["01-07","Tablet",0,1,""],["Faith Formation & Activities","Wood Cross",1,10,"https://www.amazon.com/dp/B077912GFQ"],["Faith Formation & Activities","Pink Cross",4,10,"https://www.amazon.com/dp/B0778VMZ28"],["Faith Formation & Activities","Teal Cross",4,10,"https://www.amazon.com/dp/B07J47S8LJ"],["Faith Formation & Activities","Pool Goggles",6,20,"https://www.amazon.com/dp/B00005UDHZ"],["Faith Formation & Activities","Google Fitbit Inspire",0,10,"https://www.amazon.com/dp/B0B5F9SZW7"],["Faith Formation & Activities","Nike Unisex Crew Socks",7,10,"https://www.amazon.com/dp/B00K5CN73A"],["Faith Formation & Activities","Cottage Devotion Books",2,5,"https://www.amazon.com/dp/1414318952"],["Faith Formation & Activities","Canvases, Pre-Drawn",0,10,"https://www.amazon.com/dp/B0DD7DRD9X"],["Faith Formation & Activities","Canvases",3,10,"https://www.amazon.com/dp/B0G3X6PQWQ"],["Faith Formation & Activities","Pre-Drawn Canvases, Butterflies",0,10,"https://www.amazon.com/dp/B0FHP6YDKC"],["Faith Formation & Activities","Animal Canvases",1,10,"https://www.amazon.com/dp/B0GCZJ4GWK"],["Faith Formation & Activities","Pre-Printed Canvases",3,10,"https://www.amazon.com/dp/B0CX1TZ5MF"],["Faith Formation & Activities","Paint Set",8,10,"https://www.amazon.com/dp/B0DDXLK7L3"],["Faith Formation & Activities","Acrylic Paints",2,10,"https://a.co/d/08za2Yx1"],["Faith Formation & Activities","Paint Sets",3,10,"https://www.amazon.com/dp/B088W638KD"],["Residential Counseling","Folding Game Table",0,1,"https://www.amazon.com/dp/B0H39CPWXM"],["Residential Counseling","Pre-Drawn Canvases",0,2,"https://www.amazon.com/dp/B0D4DXCG3F"],["Residential Counseling","Essential Oils",1,2,"https://www.amazon.com/dp/B06XRLR9RQ"],["Residential Counseling","Air Purifier",1,2,"https://www.amazon.com/dp/B0DTHSRTD4"],["Barnes Learning Center","Storage Bins",1,3,"https://www.amazon.com/dp/B0GF1J28GD"],["Barnes Learning Center","Storage Bins",1,4,"https://www.amazon.com/dp/B08W76491D"],["Barnes Learning Center","Insulated Water Bottles, Black",0,10,"https://www.amazon.com/dp/B0G8D9FKGL"],["Barnes Learning Center","Insulated Water Bottles, Pink",0,10,"https://www.amazon.com/dp/B0FCYHFNJ4"],["Barnes Learning Center","Insulated Water Bottles, Teal Blue",0,10,"https://www.amazon.com/dp/B0FJ2YLPGR"],["Barnes Learning Center","Mini Fridge",0,1,"https://www.amazon.com/dp/B09RWFZTWW"],["Barnes Learning Center","Mini Microwave",0,1,"https://www.amazon.com/dp/B07GV36BLD"],["Early Intervention","Melissa & Doug Puffy Sticker Set",4,10,"https://www.amazon.com/dp/B00Y8YOEOM"],["Early Intervention","Kids Toy Storage Organizer",0,1,"https://www.amazon.com/dp/B0FS6P7PHY"],["Early Intervention","Melissa & Doug Activity Board",1,3,"https://www.amazon.com/dp/B071JZ6L7W"],["Early Intervention","Sensory Chewies for Children",0,5,"https://www.amazon.com/dp/B0H333MNTL"],["Early Intervention","Hide n Go Moo",2,4,"https://www.amazon.com/dp/B00BGGFY2Q"],["Early Intervention","Shout Out Cards",1,2,"https://www.amazon.com/dp/B0FD3L2JP2"],["Early Intervention","Mibby Device for Non-Verbal Kids",3,10,"https://www.amazon.com/dp/B0GT11RGG1"],["Early Intervention","Foam Mat Tile Sets",0,2,"https://a.co/d/0bPI9CYW"],["Early Intervention","Feeding Toy",0,3,"https://www.amazon.com/dp/B07JPY7QK6"],["Foster Care","Fire Extinguishers",0,10,"https://a.co/d/01Oqn231"],["Foster Care","Car Seats",0,8,"https://a.co/d/0jhDRhis"],["Foster Care","Girls Bike with Training Wheels",1,3,"https://a.co/d/04lidFbC"],["Foster Care","Boys Bike With Training Wheels",0,3,"https://a.co/d/0fzUfGDO"],["Foster Care","Crayola Goo All Sensory Station, Ocean Theme",0,3,"https://a.co/d/09ILC8ON"],["Kinship Navigation and Family Resource Center","Journal Notebooks",4,25,"https://www.amazon.com/dp/B0FC69F7JM"],["Kinship Navigation and Family Resource Center","Face Mask Bundles",2,4,"https://www.amazon.com/dp/B0C91J2FVJ"],["Kinship Navigation and Family Resource Center","Reusable Bags",4,50,"https://www.walmart.com/ip/Reusable-Multi-Functional-Wide-Grocery-Bag-Blue-and-Yellow-Abstract-Design/468087360"],["Kinship Navigation and Family Resource Center","Inspirational Journals",3,25,"https://www.amazon.com/dp/B0DXZVB7SV"],["Kinship Navigation and Family Resource Center","Travel Size Toiletries",6,10,"https://a.co/d/05NCeSq8"],["Kinship Navigation and Family Resource Center","Body Wipes",0,1,"https://a.co/d/01ld24Ws"],["Kinship Navigation and Family Resource Center","Heavy Duty Rolling TV Stand",0,1,"https://a.co/d/048H2wja"],["Kinship Navigation and Family Resource Center","Step Stool",0,1,"https://a.co/d/09aIqNkK"],["Kinship Navigation and Family Resource Center","Moving Bags",0,4,"https://a.co/d/028gKVck"],["Residential Cottages","Pots, Pans and Bakeware",0,1,"https://a.co/d/0atWEAQJ"],["Residential Cottages","Cooking Utensils",0,1,"https://a.co/d/08P5HGDm"],["Residential Cottages","Griddle",1,3,"https://a.co/d/02nr0xat"],["Residential Cottages","Laundry Baskets",2,16,"https://a.co/d/02k6uVAY"],["Residential Cottages","Chefman Deep Fryer",0,3,"https://a.co/d/07aGqK0z"],["Residential Cottages","Rolling Carts",0,3,"https://a.co/d/021RMatF"],["Residential Cottages","Deep Fryer",0,1,"https://a.co/d/0hIbIwsV"],["Residential Cottages","Bissell Featherweight Stick Bagless Vacuum",1,3,"https://a.co/d/06zL6cV8"],["Residential Cottages","Plates and Cups",2,32,"https://a.co/d/0biTKwf2"],["Residential Cottages","Plastic Bins",0,8,"https://a.co/d/06uEGdys"],["Residential Cottages","Ready to Sign: Baby Signs",0,1,"https://a.co/d/0hs4mwPt"],["Residential Cottages","Storage Cubes",0,1,"https://a.co/d/0j97cubR"],["Residential Cottages","Essentials Storage Bins",0,1,"https://a.co/d/06hJWxZo"],["Residential Cottages","Coleman Cooler 100 Quart",0,1,"https://www.amazon.com/dp/B0BLXB14ZJ"],["Residential Cottages","50\" Roku Television",0,1,"https://a.co/d/06VJQswc"],["Residential Cottages","Food Storage Containers",3,8,"https://a.co/d/0cDRTrx8"],["Residential Cottages","Living Room Rug",0,2,"https://a.co/d/00c3cNzr"],["Residential Cottages","40\" Insignia Television",0,2,"https://a.co/d/0ddctXtV"],["Residential Cottages","Axe Body Wash",4,10,"https://a.co/d/07vXBZa0"],["Residential Cottages","Wallets for the Boys",2,10,"https://a.co/d/0duDgsVc"],["Residential Cottages","Men's Hanes Boxer Briefs, All Sizes",3,10,"https://a.co/d/018gvtPB"],["Residential Cottages","Men's Hanes Undershirts, All Sizes",3,10,"https://a.co/d/0gusirJ3"],["Residential Cottages","Towels, All Colors",7,20,"https://www.amazon.com/dp/B00GQP0XTQ"],["Residential Cottages","Twin Bedding, All Colors",1,20,"https://www.amazon.com/dp/B01JPECQF8"],["Residential Cottages","Twin Sheets, All Colors",6,20,"https://www.amazon.com/dp/B00Q7OAW1U"],["Residential Cottages","Paper Plates",0,10,"https://www.amazon.com/dp/B0C2D2P54Y"],["Residential Cottages","Laundry Baskets",1,10,"https://www.amazon.com/dp/B0FH1WC846"],["Residential Cottages","Plastic Utensils",0,10,"https://www.amazon.com/dp/B0CBQK46NM"],["Residential Cottages","Baby Wipes",3,25,"https://www.amazon.com/dp/B008KJEYLO"],["Residential Cottages","Diapers, All Sizes",6,25,"https://www.amazon.com/dp/B08V6RB6VJ"],["Residential Cottages","AAA Batteries",3,10,"https://a.co/d/00lpfQ8S"],["Residential Cottages","Batteries D",2,10,"https://a.co/d/0fDHHHBN"],["Residential Cottages","Batteries C",2,10,"https://a.co/d/07m0OyhH"],["Residential Cottages","Batteries AA",3,10,"https://a.co/d/0igWKlUf"],["Residential Cottages","Ziplock Bags, Quart",6,15,"https://a.co/d/06GShF6v"],["Residential Cottages","Ziplock Bags, Gallon",6,15,"https://a.co/d/0cb1JStI"],["Residential Cottages","Earbuds, Black",0,20,"https://a.co/d/04Uy4m8E"],["Residential Cottages","Power Bank",0,20,"https://a.co/d/06ILGH90"],["Residential Cottages","Uber Gift Card, $25 or $50 (link is for $50)",0,10,"https://a.co/d/0cSm5Zkz"],["Residential Cottages","Xbox Gift Card $25",4,10,"https://a.co/d/09K2TriN"],["Residential Cottages","Make Up Set",6,8,"https://a.co/d/06RjbZv1"],["Residential Cottages","LEGO Speed Champions Ferrari",0,2,"https://a.co/d/040egxYd"],["Residential Cottages","LEGO Speed Champions McLaren",0,2,"https://a.co/d/0j4p6KVg"],["Residential Cottages","LEGO Speed Champions Porsche 911",0,2,"https://a.co/d/06p0dzbE"],["Residential Cottages","Cosmetic Brushes",7,10,"https://a.co/d/06RjbZv1"],["Residential Cottages","Women's Briefs, All Sizes",5,10,"https://a.co/d/0bSLCKvU"],["Residential Cottages","Women's Sports Bras, All Sizes",0,10,"https://a.co/d/0iN9A8RN"],["Residential Cottages","Women's Bralettes, All Sizes",0,10,"https://a.co/d/05NMZMaV"],["Residential Cottages","Tampons",3,10,"https://a.co/d/0dzkjYwH"],["Residential Cottages","Always Menstrual Pads",3,10,"https://a.co/d/05wrT76k"],["Residential Cottages","Menstrual Heating Pad",3,4,"https://a.co/d/0b9bdzTn"],["Residential Cottages","Suave Max Hold Hairspray, 4-Pack",1,10,"https://a.co/d/0fQef0Hk"],["Residential Cottages","TRESemmé Extra Hold Hairspray, 2-Pack",0,10,"https://a.co/d/0bxyIPp5"],["Residential Cottages","Revlon Hair Dryer",0,10,"https://a.co/d/0imbCfyr"],["Residential Cottages","Revlon Ceramic Flat Iron",0,10,"https://a.co/d/0hfAwW6B"],["Residential Cottages","Noise Machine",0,5,"https://a.co/d/0cjH2Rwj"],["Residential Cottages","Play Doh Super Sizzlin Kitchen Set",3,5,"https://a.co/d/0dQC4vMf"],["Residential Cottages","Play Doh Gravel Yard Set",3,5,"https://a.co/d/08gcdQrW"],["Residential Cottages","Play Doh 4-in-1 Kitchen Accessories",0,5,"https://a.co/d/08SVctYd"],["Residential Cottages","Play Doh Donut Shop",4,5,"https://a.co/d/0dVcc8qb"],["Residential Cottages","Hair Care Products (option 1)",0,10,"https://a.co/d/0byDMOWy"],["Residential Cottages","Hair Care Products (option 2)",0,10,"https://a.co/d/0h9CGd2U"],["Residential Cottages","Hair Care Products (option 3)",0,10,"https://a.co/d/09QcdljK"],["Residential Cottages","Hair Care Products (option 4)",0,10,"https://a.co/d/00NwvNbd"],["Residential Cottages","Pajamas for Teen Boys, Adult Sizes",8,10,"https://a.co/d/06q0BTMT"],["Residential Cottages","Jungly Tails Book",0,1,"https://a.co/d/05Q9fMG4"]];
+
+const KIDS = "Individual kids' wishes";
+const isChild = s => /^\d{2}-\d{2}$/.test(s);
+const items = DATA.filter(d => d[2] < d[3]).map(([loc,name,filled,total,url]) => ({
+  group: isChild(loc) ? KIDS : loc, label: isChild(loc) ? "Child #" + loc : loc,
+  name, filled, total, left: total - filled, url
+}));
+const order = ["Foster Care", KIDS];
+const groups = [...new Set(items.map(i => i.group))].sort((a,b) => {
+  const ia = order.indexOf(a), ib = order.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+document.getElementById("sumGifts").textContent = items.reduce((s,i) => s + i.left, 0);
+document.getElementById("sumItems").textContent = items.length;
+
+function storeOf(url){
+  if (!/^https:\/\//.test(url)) return "";
+  const h = new URL(url).hostname;
+  if (h.includes("walmart")) return "Walmart";
+  if (h.includes("amazon") || h === "a.co") return "Amazon";
+  return "store";
+}
+
+let active = "All";
+const chips = document.getElementById("chips");
+["All", ...groups].forEach(g => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = g;
+  b.setAttribute("aria-pressed", g === active);
+  b.addEventListener("click", () => {
+    active = g;
+    chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.textContent === g));
+    render();
+  });
+  chips.appendChild(b);
+});
+const q = document.getElementById("q");
+q.addEventListener("input", render);
+
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function render(){
+  const list = document.getElementById("list");
+  list.replaceChildren();
+  const term = q.value.trim().toLowerCase();
+  let shown = 0;
+  for (const g of groups) {
+    if (active !== "All" && active !== g) continue;
+    const rows = items.filter(i => i.group === g && (!term || (i.name + " " + i.label).toLowerCase().includes(term)));
+    if (!rows.length) continue;
+    shown += rows.length;
+    const sec = el("section", "group");
+    const h = el("h2", null, g);
+    h.appendChild(el("small", null, rows.reduce((s,i) => s + i.left, 0) + " needed"));
+    sec.appendChild(h);
+    if (g === KIDS) sec.appendChild(el("p", "tag", "Label each gift with the child's number shown."));
+    else sec.appendChild(el("p", "tag", "Label these gifts: " + g));
+    for (const it of rows) {
+      const row = el("article", "row");
+      const top = el("div", "top");
+      top.append(el("h3", null, it.name), el("span", "need", it.left + " needed"));
+      const store = storeOf(it.url);
+      const meta = el("div", "meta", `${it.filled} of ${it.total} claimed` + (g === KIDS ? ` · ${it.label}` : "") + (store ? ` · ${store}` : ""));
+      const actions = el("div", "actions");
+      const claim = el("a", "btn claim", "Claim on SignUpGenius");
+      claim.href = SIGNUP; claim.target = "_blank"; claim.rel = "noopener";
+      actions.appendChild(claim);
+      if (store) {
+        const buy = el("a", "btn buy", store === "store" ? "Buy it" : "Buy at " + store);
+        buy.href = it.url; buy.target = "_blank"; buy.rel = "noopener";
+        actions.appendChild(buy);
+      }
+      row.append(top, meta, actions);
+      sec.appendChild(row);
+    }
+    list.appendChild(sec);
+  }
+  if (!shown) list.appendChild(el("p", "empty", "Nothing matches that search. Try a shorter word, or tap All."));
+}
+render();
+</script>
+</body></html>
